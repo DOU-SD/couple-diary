@@ -1,0 +1,601 @@
+/* ============================================
+   情侣情绪日记 — 全局样式
+   配色：深蓝 #0f172a + 白底 #f8fafc + 蓝强调 #2563eb
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== App 布局 ========== */
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.app-header {
+  text-align: center;
+  padding: 24px 0 16px;
+  color: #0f172a;
+}
+
+.app-header h1 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.month-nav button {
+  background: #e2e8f0;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.month-nav button:hover { background: #cbd5e1; }
+
+.month-display {
+  font-size: 18px;
+  font-weight: 600;
+  min-width: 120px;
+  text-align: center;
+}
+
+.btn-today {
+  background: #2563eb !important;
+  color: white !important;
+}
+.btn-today:hover { background: #1d4ed8 !important; }
+
+.app-main {
+  margin-top: 16px;
+}
+
+/* ========== 日历 ========== */
+.calendar-container {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.calendar-header { text-align: center; margin-bottom: 12px; }
+.calendar-header h2 { font-size: 20px; color: #0f172a; }
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  padding: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70px;
+}
+
+.day-cell:hover { background: #f1f5f9; }
+.day-cell.empty { cursor: default; opacity: 0.3; }
+.day-cell.today { background: #eff6ff; border: 2px solid #2563eb; }
+.day-cell.has-diary { background: #f0fdf4; }
+
+.day-number {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.day-emotions {
+  display: flex;
+  gap: 4px;
+}
+
+.emotion-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: #e2e8f0;
+}
+
+.emotion-icon.empty-emoji {
+  background: #f1f5f9;
+  opacity: 0.4;
+  font-size: 12px;
+}
+
+/* ========== 表情选择器 ========== */
+.emotion-picker { margin-bottom: 16px; }
+.emotion-label { font-weight: 600; margin-bottom: 8px; display: block; }
+
+.emotion-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.emotion-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 12px;
+}
+
+.emotion-btn:hover { transform: scale(1.05); }
+.emotion-btn.selected { transform: scale(1.08); }
+
+.emotion-emoji { font-size: 24px; margin-bottom: 4px; }
+.emotion-name { font-size: 11px; color: #64748b; }
+
+/* ========== 弹窗 ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.modal h3 { font-size: 18px; color: #0f172a; margin-bottom: 12px; }
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.close-btn:hover { background: #f1f5f9; color: #0f172a; }
+
+/* ========== 日记编辑器 ========== */
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.edit-badge {
+  font-size: 12px;
+  background: #2563eb;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 8px;
+  margin-left: 8px;
+}
+
+.diary-title-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 15px;
+  margin-bottom: 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.diary-title-input:focus { border-color: #2563eb; }
+
+.diary-content-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+  line-height: 1.6;
+  transition: border-color 0.2s;
+}
+.diary-content-input:focus { border-color: #2563eb; }
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.private-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.footer-buttons { display: flex; gap: 8px; }
+
+.btn-cancel {
+  background: #f1f5f9;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #475569;
+}
+.btn-cancel:hover { background: #e2e8f0; }
+
+.btn-save {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-save:hover:not(:disabled) { background: #1d4ed8; }
+.btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ========== 日记查看 ========== */
+.view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.view-header-buttons { display: flex; gap: 8px; align-items: center; }
+
+.btn-edit {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btn-edit:hover { background: #1d4ed8; }
+
+.diary-title-display {
+  font-size: 16px;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.diary-content-display {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #334155;
+  white-space: pre-wrap;
+}
+
+/* ========== AI 分析面板 ========== */
+.ai-analysis-panel {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f0f9ff;
+  border-radius: 12px;
+  border: 1px solid #bae6fd;
+}
+.ai-analysis-panel h4 { color: #0369a1; margin-bottom: 12px; }
+
+.score-bars { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.score-bar { display: flex; align-items: center; gap: 8px; }
+.score-label { font-size: 13px; min-width: 70px; }
+.score-track {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.score-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+.score-value { font-size: 12px; min-width: 30px; text-align: right; color: #64748b; }
+
+.ai-text { font-size: 13px; color: #334155; margin-top: 8px; line-height: 1.6; }
+
+/* ========== 用户选择弹窗 ========== */
+.user-select-buttons { display: flex; gap: 12px; margin: 16px 0; }
+.btn-user {
+  flex: 1;
+  padding: 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  background: white;
+  transition: all 0.2s;
+}
+.btn-user:hover { border-color: #2563eb; background: #eff6ff; }
+.btn-view-existing {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  cursor: pointer;
+  margin: 6px 0;
+  text-align: left;
+  font-size: 14px;
+}
+.btn-view-existing:hover { background: #f1f5f9; }
+
+.existing-diaries { margin: 12px 0; }
+.existing-diaries hr { border: none; border-top: 1px solid #e2e8f0; margin: 12px 0; }
+.existing-diaries p { font-size: 13px; color: #64748b; margin-bottom: 8px; }
+
+/* ========== 分析面板空状态 ========== */
+.analysis-panel-empty {
+  text-align: center;
+  padding: 24px;
+  color: #94a3b8;
+}
+.text-muted { font-size: 13px; margin-top: 8px; }
+
+/* ========== 滚动条美化 ========== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ============================================
+   标签页导航
+   ============================================ */
+.tab-nav {
+  display: flex;
+  background: #fff;
+  border-bottom: 2px solid #e2e8f0;
+  padding: 0 16px;
+  gap: 4px;
+}
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #64748b;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: #2563eb; }
+.tab-btn.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+  font-weight: 600;
+}
+.tab-icon { font-size: 18px; }
+
+/* ============================================
+   分析页面（周总结 / 月总结 共用）
+   ============================================ */
+.analysis-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.analysis-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.analysis-nav h2 { font-size: 20px; color: #0f172a; }
+.analysis-nav button {
+  padding: 6px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  color: #475569;
+}
+.analysis-nav button:hover { background: #f1f5f9; }
+.analysis-date-range {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* 关系温度计 */
+.score-card {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+.score-label { font-size: 14px; color: #64748b; display: block; }
+.score-value { font-size: 42px; font-weight: 700; margin-top: 4px; }
+
+/* 分析卡片 */
+.analysis-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.analysis-card h3 {
+  font-size: 15px;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+.analysis-card p { font-size: 14px; color: #475569; line-height: 1.7; }
+.analysis-card ul { padding-left: 20px; }
+.analysis-card li { font-size: 14px; color: #475569; margin-bottom: 6px; line-height: 1.6; }
+.analysis-card.highlight { border-left: 4px solid #4CAF50; }
+.analysis-card.concern { border-left: 4px solid #F44336; }
+.analysis-card.suggestions { border-left: 4px solid #2563eb; }
+
+/* 双人分析 */
+.dual-analysis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.dual-analysis .person h3 { text-align: center; font-size: 24px; margin-bottom: 8px; }
+
+/* 加载/错误 */
+.loading-spinner { text-align: center; padding: 60px 0; font-size: 18px; color: #94a3b8; }
+.error-msg { text-align: center; padding: 40px; color: #F44336; }
+.error-msg button { margin-top: 12px; padding: 8px 20px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; cursor: pointer; }
+
+/* ============================================
+   AI 助理聊天页面
+   ============================================ */
+.assistant-page {
+  max-width: 680px;
+  margin: 0 auto;
+  height: calc(100vh - 160px);
+  display: flex;
+  flex-direction: column;
+}
+.assistant-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chat-bubble {
+  display: flex;
+  gap: 10px;
+  max-width: 85%;
+}
+.chat-bubble.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+.chat-bubble.assistant { align-self: flex-start; }
+.bubble-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  background: #f1f5f9;
+}
+.chat-bubble.user .bubble-avatar { background: #dbeafe; }
+.bubble-content {
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.chat-bubble.user .bubble-content {
+  background: #2563eb;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+.chat-bubble.assistant .bubble-content {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+}
+.typing { color: #94a3b8; font-style: italic; }
+
+.assistant-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+}
+.assistant-input-area textarea {
+  flex: 1;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  resize: none;
+  font-family: inherit;
+  outline: none;
+}
+.assistant-input-area textarea:focus { border-color: #2563eb; }
+.assistant-input-area button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.assistant-input-area button:disabled { background: #94a3b8; cursor: not-allowed; }
+.assistant-input-area button:not(:disabled):hover { background: #1d4ed8; }
